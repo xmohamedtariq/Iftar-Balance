@@ -1,0 +1,20 @@
+# Public evaluation preview. No real accounts or durable data.
+services:
+  - type: web
+    name: iftarbalance
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: SECURE_COOKIES
+        value: '1'
+      - key: DEMO_ONLY
+        value: '1'

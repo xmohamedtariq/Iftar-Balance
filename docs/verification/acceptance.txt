@@ -1,0 +1,2 @@
+Browser end-to-end attempt: BLOCKED (Chromium administrator policy ERR_BLOCKED_BY_ADMINISTRATOR on localhost). Not verified.
+SQLite upgrade smoke test: PASS (V2 schema 3 to V3 schema 4; existing records, operation, session and integrity).

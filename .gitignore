@@ -1,0 +1,17 @@
+.data/
+.env
+.env.*
+!.env.example
+node_modules/
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+backups/
+coverage/
+.DS_Store
+Thumbs.db

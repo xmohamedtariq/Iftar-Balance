@@ -1,0 +1,332 @@
+
+> iftarbalance@3.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: unauthenticated access and CSRF are rejected
+ok 1 - unauthenticated access and CSRF are rejected
+  ---
+  duration_ms: 413.024009
+  type: 'test'
+  ...
+# Subtest: real organization registration starts empty
+ok 2 - real organization registration starts empty
+  ---
+  duration_ms: 141.912471
+  type: 'test'
+  ...
+# Subtest: separate workspace is isolated and foreign IDs are rejected
+ok 3 - separate workspace is isolated and foreign IDs are rejected
+  ---
+  duration_ms: 131.920446
+  type: 'test'
+  ...
+# Subtest: record CRUD validates inputs and revision conflicts
+ok 4 - record CRUD validates inputs and revision conflicts
+  ---
+  duration_ms: 42.514572
+  type: 'test'
+  ...
+# Subtest: invite joins read-only member and blocks direct write
+ok 5 - invite joins read-only member and blocks direct write
+  ---
+  duration_ms: 134.559318
+  type: 'test'
+  ...
+# Subtest: coordinator can create records in shared organization
+ok 6 - coordinator can create records in shared organization
+  ---
+  duration_ms: 63.028177
+  type: 'test'
+  ...
+# Subtest: sample is isolated and produces feasible recommendations
+ok 7 - sample is isolated and produces feasible recommendations
+  ---
+  duration_ms: 30.308723
+  type: 'test'
+  ...
+# Subtest: approval requires confirmation, reserves balances and prevents duplicates
+ok 8 - approval requires confirmation, reserves balances and prevents duplicates
+  ---
+  duration_ms: 58.572778
+  type: 'test'
+  ...
+# Subtest: cancellation releases reservation and disables volunteer; replan stays feasible
+ok 9 - cancellation releases reservation and disables volunteer; replan stays feasible
+  ---
+  duration_ms: 27.218697
+  type: 'test'
+  ...
+# Subtest: dispatch and handover require confirmation; delivery updates stock only once
+ok 10 - dispatch and handover require confirmation; delivery updates stock only once
+  ---
+  duration_ms: 66.836239
+  type: 'test'
+  ...
+# Subtest: archive preserves reports and blocks active assignment archival
+ok 11 - archive preserves reports and blocks active assignment archival
+  ---
+  duration_ms: 19.10053
+  type: 'test'
+  ...
+# Subtest: persistent database survives server restart; logout revokes session
+ok 12 - persistent database survives server restart; logout revokes session
+  ---
+  duration_ms: 367.358958
+  type: 'test'
+  ...
+# Subtest: readiness endpoint and static source protection
+ok 13 - readiness endpoint and static source protection
+  ---
+  duration_ms: 9.078072
+  type: 'test'
+  ...
+# Subtest: invalid geographic records and partial coordinates rejected
+ok 14 - invalid geographic records and partial coordinates rejected
+  ---
+  duration_ms: 20.563658
+  type: 'test'
+  ...
+# Subtest: plan digest mandatory and partial delivery counts only actual handover
+ok 15 - plan digest mandatory and partial delivery counts only actual handover
+  ---
+  duration_ms: 182.80898
+  type: 'test'
+  ...
+# Subtest: membership changes apply to existing sessions and removals revoke access
+ok 16 - membership changes apply to existing sessions and removals revoke access
+  ---
+  duration_ms: 22.037457
+  type: 'test'
+  ...
+# Subtest: password changes invalidate other sessions and old credentials
+ok 17 - password changes invalidate other sessions and old credentials
+  ---
+  duration_ms: 308.33569
+  type: 'test'
+  ...
+# Subtest: historical impact is scoped and counts recorded delivery quantities
+ok 18 - historical impact is scoped and counts recorded delivery quantities
+  ---
+  duration_ms: 24.923441
+  type: 'test'
+  ...
+# Subtest: forecast discloses cold-start and uses only archived recorded windows
+ok 19 - forecast discloses cold-start and uses only archived recorded windows
+  ---
+  duration_ms: 98.410472
+  type: 'test'
+  ...
+# Subtest: scenario lab is non-mutating and equity plans remain approval-bound
+ok 20 - scenario lab is non-mutating and equity plans remain approval-bound
+  ---
+  duration_ms: 243.481463
+  type: 'test'
+  ...
+# Subtest: incident releases scheduled reservations but preserves in-transit custody and requires reapproval
+ok 21 - incident releases scheduled reservations but preserves in-transit custody and requires reapproval
+  ---
+  duration_ms: 74.903075
+  type: 'test'
+  ...
+# Subtest: proof is scoped, hashed, one-time and reports only actual delivered meals
+ok 22 - proof is scoped, hashed, one-time and reports only actual delivered meals
+  ---
+  duration_ms: 76.267183
+  type: 'test'
+  ...
+# Subtest: community grid atomically escrows, transfers once and never counts partner stock as deliveries
+ok 23 - community grid atomically escrows, transfers once and never counts partner stock as deliveries
+  ---
+  duration_ms: 167.225413
+  type: 'test'
+  ...
+# Subtest: sample grid only allows transfers within an isolated same-user sample pair
+ok 24 - sample grid only allows transfers within an isolated same-user sample pair
+  ---
+  duration_ms: 37.131997
+  type: 'test'
+  ...
+# Subtest: offline static files are served while private API data is never made cacheable
+ok 25 - offline static files are served while private API data is never made cacheable
+  ---
+  duration_ms: 5.361327
+  type: 'test'
+  ...
+# Subtest: demo conserves supply, demand, and capacity; all routes feasible
+ok 26 - demo conserves supply, demand, and capacity; all routes feasible
+  ---
+  duration_ms: 48.920612
+  type: 'test'
+  ...
+# Subtest: sample beats first-feasible baseline
+ok 27 - sample beats first-feasible baseline
+  ---
+  duration_ms: 45.403566
+  type: 'test'
+  ...
+# Subtest: unverified donor excluded
+ok 28 - unverified donor excluded
+  ---
+  duration_ms: 8.269007
+  type: 'test'
+  ...
+# Subtest: canceled volunteer excluded on replan
+ok 29 - canceled volunteer excluded on replan
+  ---
+  duration_ms: 44.385285
+  type: 'test'
+  ...
+# Subtest: deadlines constrain arrival
+ok 30 - deadlines constrain arrival
+  ---
+  duration_ms: 0.764772
+  type: 'test'
+  ...
+# Subtest: food safe window constrains delivery
+ok 31 - food safe window constrains delivery
+  ---
+  duration_ms: 15.170924
+  type: 'test'
+  ...
+# Subtest: handover updates balances and prevents duplicates
+ok 32 - handover updates balances and prevents duplicates
+  ---
+  duration_ms: 20.290227
+  type: 'test'
+  ...
+# Subtest: invalid input rejected
+ok 33 - invalid input rejected
+  ---
+  duration_ms: 0.303867
+  type: 'test'
+  ...
+# Subtest: empty workspace works
+ok 34 - empty workspace works
+  ---
+  duration_ms: 1.167734
+  type: 'test'
+  ...
+# Subtest: actual handover cannot be before planning time
+ok 35 - actual handover cannot be before planning time
+  ---
+  duration_ms: 13.915515
+  type: 'test'
+  ...
+# Subtest: confirmed handover advances planning time
+ok 36 - confirmed handover advances planning time
+  ---
+  duration_ms: 9.34075
+  type: 'test'
+  ...
+# Subtest: closed window creates no plans
+ok 37 - closed window creates no plans
+  ---
+  duration_ms: 0.519075
+  type: 'test'
+  ...
+# Subtest: urgent need preferred when total meals tie
+ok 38 - urgent need preferred when total meals tie
+  ---
+  duration_ms: 0.337092
+  type: 'test'
+  ...
+# Subtest: invalid travel estimate rejected
+ok 39 - invalid travel estimate rejected
+  ---
+  duration_ms: 0.233278
+  type: 'test'
+  ...
+# Subtest: geographic coordinates must be provided as a valid pair
+ok 40 - geographic coordinates must be provided as a valid pair
+  ---
+  duration_ms: 0.901361
+  type: 'test'
+  ...
+# Subtest: a geographically distant batch cannot be allocated using a short zone estimate
+ok 41 - a geographically distant batch cannot be allocated using a short zone estimate
+  ---
+  duration_ms: 8.258822
+  type: 'test'
+  ...
+# Subtest: bounded optimizer never falls below its first-feasible comparison in varied cases
+ok 42 - bounded optimizer never falls below its first-feasible comparison in varied cases
+  ---
+  duration_ms: 264.663683
+  type: 'test'
+  ...
+# Subtest: supports 30 records per category and preserves quantities
+ok 43 - supports 30 records per category and preserves quantities
+  ---
+  duration_ms: 1742.723341
+  type: 'test'
+  ...
+# Subtest: offline drafts store only opaque scoped references, deduplicate and clear
+ok 44 - offline drafts store only opaque scoped references, deduplicate and clear
+  ---
+  duration_ms: 3.752655
+  type: 'test'
+  ...
+# Subtest: expired offline references are ignored and unknown assignments cannot be queued
+ok 45 - expired offline references are ignored and unknown assignments cannot be queued
+  ---
+  duration_ms: 3.511905
+  type: 'test'
+  ...
+# Subtest: equity search improves worst-zone coverage without exceeding volume budget
+ok 46 - equity search improves worst-zone coverage without exceeding volume budget
+  ---
+  duration_ms: 24.427344
+  type: 'test'
+  ...
+# Subtest: closed corridors exclude both pickup and delivery legs
+ok 47 - closed corridors exclude both pickup and delivery legs
+  ---
+  duration_ms: 102.953666
+  type: 'test'
+  ...
+# Subtest: forecast uses transparent median and ranges and never fabricates historical values
+ok 48 - forecast uses transparent median and ranges and never fabricates historical values
+  ---
+  duration_ms: 151.214518
+  type: 'test'
+  ...
+# Subtest: stress simulation is deterministic, non-mutating and supports complete supply loss
+ok 49 - stress simulation is deterministic, non-mutating and supports complete supply loss
+  ---
+  duration_ms: 252.42014
+  type: 'test'
+  ...
+# Subtest: public landing renders brand, navigation, official language and product entry points
+ok 50 - public landing renders brand, navigation, official language and product entry points
+  ---
+  duration_ms: 7.529905
+  type: 'test'
+  ...
+# Subtest: all operational views render and escape user-supplied text
+ok 51 - all operational views render and escape user-supplied text
+  ---
+  duration_ms: 48.812184
+  type: 'test'
+  ...
+# Subtest: Arabic localization translates core labels without changing values
+ok 52 - Arabic localization translates core labels without changing values
+  ---
+  duration_ms: 4.139324
+  type: 'test'
+  ...
+# Subtest: new intelligence, scenario, partner and field views render without unsafe injected text
+ok 53 - new intelligence, scenario, partner and field views render without unsafe injected text
+  ---
+  duration_ms: 2.951808
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2861.631315
