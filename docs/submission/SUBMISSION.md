@@ -1,6 +1,6 @@
 # BuildGood submission copy — IftarBalance
 
-Complete the public URL and recording fields. This file does not establish a deployment, partnership or field result.
+Complete the recording field. This file does not establish a deployment, partnership or field result.
 
 ## Product name
 IftarBalance
@@ -21,24 +21,25 @@ Next is observed usability testing with a real coordinator and a controlled part
 تساعد IftarBalance منسقي الجمعيات والمساجد على ربط فائض وجبات الإفطار بالاحتياج ضمن الوقت وسعة المتطوعين، وتعديل الخطة عند التعطل وتوثيق الكميات المسلّمة. توفر تجربة عامة ببيانات افتراضية دون تسجيل. في المثال يخصص المرجع التسلسلي 85 من 125 وجبة مطلوبة وتخصص خطة الكمية 125؛ وهي مقارنة افتراضية لا وجبات تم توزيعها فعليًا. الخطوة التالية اختبار استخدام مع منسق حقيقي وتجربة مضبوطة لقياس الأثر.
 
 ## Current evidence
-- Tests: use the exact count in `docs/verification/release-3.2-tests.txt`.
+- Tests: 65 passed for the judging update, including the Node workspace and the new browser walkthrough.
 - Planning example: 85 vs 125 under fixed fictional inputs; +40 planned meals / +32 percentage points of request coverage.
+- Interactive recovery example: after Volunteer A withdraws, 90 meals are planned and 35 remain uncovered. The first simulated handover records 30 meals and leaves 60 scheduled.
 - Stress example: +20% demand, loss of one highest-capacity volunteer, -10% supply, +5 minutes per zone leg produces 90 planned / 150 requested and 60 uncovered. Non-mutating simulation only.
 - Field validation: not yet established; replace only after an actual consented session with evidence.
 
 ## Submission fields to complete
-- Public HTTPS app URL: **required, not filled**. Use the deployed `/demo` entry for the shortest path.
+- Public HTTPS app URL: https://iftarbalance-demo.llm4yemen-7999.chatgpt.site/ (interactive fictional scenario using the application’s allocation engine).
 - Source repository URL: https://github.com/xmohamedtariq/Iftar-Balance
 - Demo video URL, maximum four minutes: **required, not filled**.
 - Track: Social Good.
 - Tools: Node.js, native JavaScript/HTML/CSS, SQLite, bounded constraint search. Disclose development assistants actually used.
 - Team: Mohammed Tariq; verify the portal roster.
-- Test account: none needed for the fictional public preview.
+- Test account: none needed for the interactive public scenario.
 - Partner/testimonial: none claimed.
 
 ## Submission gate
 1. Verify requirements and deadline: https://build.launchgood.com/faq and https://build.launchgood.com/tracks.
-2. Run tests and verify health, sample entry, Arabic/mobile layout and full handover path on the published host in a private browser.
+2. Open the public link in a private browser. Verify the planner, cancellation, dispatch, handover and language switch. Check the full workspace health endpoint when deploying the Node service separately.
 3. Keep real data, credentials and private codes out of GitHub, screenshots and recordings.
 4. Preserve honest build-week commit history. Do not rewrite dates or misrepresent when work was built.
 5. Submit the real public link, repository and recording through the portal. This bundle is not a submission.
