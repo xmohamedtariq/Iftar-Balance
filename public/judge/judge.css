@@ -4,9 +4,12 @@ body{margin:0}
 button,select{font:inherit}
 a{color:inherit}
 .shell{width:min(960px,calc(100% - 40px));margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0 16px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:20px 0 16px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.025em;text-decoration:none}
 .quiet{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper);color:var(--green);cursor:pointer}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.workspace-link{background:var(--green);color:white;text-decoration:none;font-weight:700}
+.workspace-link:hover{filter:brightness(1.12)}
 h1,h2,p{margin:0}
 #intro{padding:28px 0 20px}
 .eyebrow{color:var(--muted);font-size:.85rem;font-weight:750}
