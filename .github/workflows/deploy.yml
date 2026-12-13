@@ -1,0 +1,83 @@
+name: Publish IftarBalance
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - 'public/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'package*.json'
+      - 'render.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iftarbalance-deploy
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  build-demo:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage the public demo
+        run: |
+          mkdir -p dist
+          cp public/judge/index.html public/judge/judge.css public/judge/judge.mjs dist/
+          cp public/favicon.svg src/engine.mjs src/judge-workflow.mjs dist/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  publish-demo:
+    needs: build-demo
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the demo to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  request-workspace-deploy:
+    if: vars.RENDER_WORKSPACE_ENABLED == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Request deployment of the linked Render workspace
+        env:
+          RENDER_WORKSPACE_DEPLOY_HOOK: ${{ secrets.RENDER_WORKSPACE_DEPLOY_HOOK }}
+        run: |
+          if [[ "$RENDER_WORKSPACE_DEPLOY_HOOK" != https://api.render.com/deploy/* ]]; then
+            echo "Set RENDER_WORKSPACE_DEPLOY_HOOK to this service's Render deploy hook." >&2
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 30 --output /dev/null \
+            --request POST "$RENDER_WORKSPACE_DEPLOY_HOOK"
