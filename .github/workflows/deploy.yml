@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/deploy.yml'
       - 'public/**'
+      - 'scripts/build-judge.mjs'
       - 'src/**'
       - 'tests/**'
       - 'package*.json'
@@ -42,11 +43,13 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
       - name: Stage the public demo
-        run: |
-          mkdir -p dist
-          cp public/judge/index.html public/judge/judge.css public/judge/judge.mjs dist/
-          cp public/favicon.svg src/engine.mjs src/judge-workflow.mjs dist/
+        env:
+          JUDGE_WORKSPACE_URL: ${{ vars.JUDGE_WORKSPACE_URL }}
+        run: node scripts/build-judge.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

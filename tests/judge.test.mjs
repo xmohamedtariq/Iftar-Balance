@@ -5,6 +5,7 @@ import test from 'node:test';
 
 import {firstTrip, recordDemoHandover, replanDemo, startDemo} from '../src/judge-workflow.mjs';
 import {time} from '../src/engine.mjs';
+import {renderJudgeEntry} from '../src/judge-entry.mjs';
 
 const modulePath = new URL('../public/judge/judge.mjs', import.meta.url);
 
@@ -44,6 +45,7 @@ test('judge controls distinguish dispatch from handover and switch language in p
   const click = id => elements.get(id).click();
   const scene = () => elements.get('scene').innerHTML;
   assert.match(scene(),/Meals are available/);
+  assert.equal(elements.get('workspace-link').textContent,'Explore full workspace');
   click('next');
   assert.match(scene(),/85/);
   click('next');
@@ -55,7 +57,20 @@ test('judge controls distinguish dispatch from handover and switch language in p
   assert.match(scene(),/Handed over<\/dt><dd>30/);
   click('language');
   assert.equal(document.documentElement.dir,'rtl');
+  assert.equal(elements.get('workspace-link').textContent,'جرّب مساحة العمل الكاملة');
   assert.match(scene(),/تم تسجيل عملية تسليم واحدة/);
   click('next');
   assert.match(scene(),/الوجبات متوفرة/);
+});
+
+test('workspace link appears only with a configured destination', async () => {
+  const html = await readFile(new URL('../public/judge/index.html', import.meta.url), 'utf8');
+  assert.equal(renderJudgeEntry(html, ''), html);
+  assert.match(renderJudgeEntry(html, '/demo'), /id="workspace-link"[^>]+href="\/demo"/);
+  assert.match(
+    renderJudgeEntry(html, 'https://workspace.example.com/'),
+    /id="workspace-link"[^>]+href="https:\/\/workspace.example.com\/"/
+  );
+  assert.throws(() => renderJudgeEntry(html, 'javascript:alert(1)'));
+  assert.throws(() => renderJudgeEntry(html, 'https://user:password@workspace.example.com/'));
 });

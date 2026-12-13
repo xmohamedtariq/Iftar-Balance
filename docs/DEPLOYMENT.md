@@ -4,7 +4,7 @@
 
 ### Public browser demo
 
-In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Run **Publish IftarBalance** from the Actions tab on `main` for the first deployment. Later pushes that change the application or workflow trigger it automatically. The workflow verifies the Node project before uploading only the fictional browser walkthrough, its assets and the shared allocation modules. Use the URL reported by the `github-pages` deployment.
+In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Run **Publish IftarBalance** from the Actions tab on `main` for the first deployment. Later pushes that change the application or workflow trigger it automatically. The workflow verifies the Node project before uploading only the fictional browser walkthrough, its assets and the shared allocation modules. Use the URL reported by the `github-pages` deployment. Set the repository Actions variable `JUDGE_WORKSPACE_URL` to the verified HTTPS workspace URL and run **Publish IftarBalance** again to show the workspace link in the public demo.
 
 ### Full workspace with accounts
 

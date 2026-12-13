@@ -71,6 +71,7 @@ function view() {
   ];
   document.documentElement.lang = language;
   document.documentElement.dir = t('ltr','rtl');
+  byId('workspace-link').textContent = t('Explore full workspace','جرّب مساحة العمل الكاملة');
   byId('language').lang = t('ar','en');
   byId('language').textContent = t('العربية','English');
   byId('intro').innerHTML = '<p class="eyebrow">'+t('Fictional scenario · No account needed','سيناريو افتراضي · بدون حساب')+'</p>'+
