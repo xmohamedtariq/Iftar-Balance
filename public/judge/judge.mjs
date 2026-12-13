@@ -2,7 +2,7 @@ import {firstTrip, recordDemoHandover, replanDemo, startDemo} from './judge-work
 import {time} from './engine.mjs';
 
 const byId = id => document.getElementById(id);
-let language = 'en';
+let language = globalThis.location?.hash === '#ar' ? 'ar' : 'en';
 let step = 0;
 let scenario = startDemo();
 let recovery;
