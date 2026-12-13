@@ -48,6 +48,10 @@ In public-preview mode, registration/login are disabled, the database is in memo
 
 For an existing installation, read [START-HERE-AR.md](START-HERE-AR.md). The Windows update helper creates a sibling source backup, backs up an existing database, copies only release files and runs verification. It does not delete data, push Git commits or deploy. Stop the old server and review changes first.
 
+### Interactive judging demo
+
+Try the [public judging walkthrough](https://iftarbalance-demo.llm4yemen-7999.chatgpt.site/) in Arabic or English. The same walkthrough runs locally at `http://127.0.0.1:8000/judge/`. Choose a volunteer to withdraw, review the remaining need by receiving site, and record the first simulated handover. The walkthrough runs in the browser on the same allocation engine as the operations workspace and uses fixed fictional inputs. The full sample workspace is available at `/demo`.
+
 ## A reproducible example
 
 The built-in fictional scenario contains 140 available meals, demand for 125 meals and four volunteers.
