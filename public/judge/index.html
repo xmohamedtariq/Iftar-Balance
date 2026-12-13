@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d31">
+  <meta name="description" content="Try IftarBalance: plan iftar deliveries, recover when a volunteer cancels, and record a handover.">
+  <title>IftarBalance | Iftar delivery demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./judge.css">
+  <script type="module" src="./judge.mjs"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="./" aria-label="IftarBalance"><img src="./favicon.svg" width="34" height="34" alt="">IftarBalance</a>
+      <button type="button" id="language" class="quiet" lang="ar">العربية</button>
+    </header>
+    <main id="demo">
+      <div id="intro"></div>
+      <nav id="steps" aria-label="Demo progress"></nav>
+      <section id="scene" class="scene" aria-labelledby="scene-title"></section>
+      <section id="detail" aria-label="Plan details"></section>
+      <footer id="foot"></footer>
+    </main>
+    <noscript>Enable JavaScript to run the IftarBalance demo.</noscript>
+  </div>
+</body>
+</html>

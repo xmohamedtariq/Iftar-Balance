@@ -71,3 +71,13 @@ test('direct demo entry and validation worksheet are served without exposing pri
  assert.match(sheet,/الموافقة/);
  assert.equal((await fetch(base+'/docs/submission/SUBMISSION.md')).status,404);
 });
+
+test('judge demo and its allowed browser modules are served directly',async()=>{
+ const assets=[['','text/html'],['favicon.svg','image/svg+xml'],['judge.css','text/css'],['judge.mjs','text/javascript'],['judge-workflow.mjs','text/javascript'],['engine.mjs','text/javascript']];
+ for(const [asset,mime] of assets){
+  const response=await fetch(base+'/judge/'+asset);
+  assert.equal(response.status,200);
+  assert.ok(response.headers.get('content-type').startsWith(mime));
+ }
+ assert.equal((await fetch(base+'/judge/../src/server.mjs')).status,404);
+});
