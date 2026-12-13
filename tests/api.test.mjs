@@ -35,3 +35,39 @@ test('proof is scoped, hashed, one-time and reports only actual delivered meals'
 test('community grid atomically escrows, transfers once and never counts partner stock as deliveries',async()=>{const a=new Client(),b=new Client();await a.req('register',{name:'Grid source',workspace:'Grid A',email:'grid-a@example.test',password:'Long-password-123'});await b.req('register',{name:'Grid target',workspace:'Grid B',email:'grid-b@example.test',password:'Long-password-123'});await a.write('record',{kind:'donors',name:'Kitchen',zone:'North',qty:60,ready:'16:00',until:'18:00',safe:true});const d=(await a.state()).records[0];await a.write('grid',{action:'offer',id:d.id,qty:61,confirmed:true},400);const offer=await a.write('grid',{action:'offer',id:d.id,qty:25,confirmed:true});assert.equal((await a.state()).records[0].qty,35);assert.ok(!JSON.stringify(await a.req('intelligence')).includes(offer.code));await a.write('delete',{id:d.id},409);await a.write('new-window',{date:'2026-12-09',clock:'16:00',cutoff:'18:00'},409);await a.write('grid',{action:'receive',code:offer.code,zone:'Central',confirmed:true},404);await b.write('grid',{action:'receive',code:offer.code,zone:'Central',confirmed:false},400);await b.write('grid',{action:'receive',code:offer.code,zone:'Central',confirmed:true});assert.equal((await b.state()).records[0].qty,25);await b.write('grid',{action:'receive',code:offer.code,zone:'Central',confirmed:true},404);assert.equal((await a.state()).records[0].qty+(await b.state()).records[0].qty,60);assert.equal((await b.state()).assignments.length,0);assert.equal((await a.req('intelligence')).offers[0].status,'received');assert.equal((await b.req('intelligence')).offers[0].direction,'incoming');const again=await a.write('grid',{action:'offer',id:d.id,qty:10,confirmed:true});const g=(await a.req('intelligence')).offers.find(x=>x.status==='open');await a.write('grid',{action:'cancel',id:g.id,confirmed:true});assert.equal((await a.state()).records[0].qty,35);assert.equal((await a.state()).records[0].safe,false);await b.write('grid',{action:'receive',code:again.code,zone:'Central',confirmed:true},404);});
 test('sample grid only allows transfers within an isolated same-user sample pair',async()=>{const c=new Client(),d=new Client();await c.req('sample',{});await d.req('sample',{});const s=await c.state(),r=s.records.find(x=>x.kind==='donors'&&x.ready===s.operation.clock);const offer=await c.write('grid',{action:'offer',id:r.id,qty:5,confirmed:true});await d.write('grid',{action:'receive',code:offer.code,zone:'North',confirmed:true},404);await owner.write('grid',{action:'receive',code:offer.code,zone:'North',confirmed:true},404);const partner=await c.req('sample-partner',{});await c.req('switch',{workspace:partner.workspace});await c.write('grid',{action:'receive',code:offer.code,zone:'North',confirmed:true});assert.equal((await c.state()).records[0].qty,5);});
 test('offline static files are served while private API data is never made cacheable',async()=>{for(const path of ['/sw.js','/offline.html','/field.js','/manifest.webmanifest'])assert.equal((await fetch(base+path)).status,200);const res=await fetch(base+'/api/state',{headers:{Cookie:owner.cookie}});assert.equal(res.headers.get('cache-control'),'no-store');const sw=await(await fetch(base+'/sw.js')).text();assert.match(sw,/pathname\.startsWith\('\/api\/'\)/);});
+
+test('aggregate export is scoped, private and does not turn sample records into field impact',async()=>{
+ await anon.req('evidence.json',undefined,401);
+ await other.req('evidence.json?id='+ownerState.operation.id,undefined,404);
+ const data=await sample.req('evidence.json');
+ const s=await sample.state();
+ assert.equal(data.dataType,'fictional_sample');
+ assert.equal(data.metrics.recordedDeliveredMeals,s.assignments.filter(t=>t.status==='delivered').reduce((n,t)=>n+t.qty,0));
+ assert.equal(data.independentlyVerified,false);
+ assert.ok(s.records.every(r=>!JSON.stringify(data).includes(r.id)));
+ const response=await fetch(base+'/api/evidence.json',{headers:{Cookie:sample.cookie}});
+ assert.match(response.headers.get('content-disposition'),/attachment/);
+ assert.equal(response.headers.get('cache-control'),'no-store');
+ assert.equal((await owner.req('evidence.json')).dataType,'organization_recorded');
+});
+test('fresh sample requires sample authorization and explicit confirmation, preserving old records',async()=>{
+ await anon.req('sample/restart',{confirmed:true},403);
+ await owner.req('sample/restart',{confirmed:true},403);
+ await sample.req('sample/restart',{confirmed:false},400);
+ const before=await sample.state(),oldCookie=sample.cookie;
+ await sample.req('sample/restart',{confirmed:true});
+ const fresh=await sample.state();
+ assert.notEqual(fresh.account.wid,before.account.wid);
+ assert.equal(fresh.assignments.length,0);
+ assert.equal(fresh.incidents.length,0);
+ assert.equal(fresh.records.filter(r=>r.kind==='needs').reduce((n,r)=>n+r.qty,0),125);
+ const old=new Client();old.cookie=oldCookie;
+ assert.deepEqual((await old.state()).assignments,before.assignments);
+});
+test('direct demo entry and validation worksheet are served without exposing private docs',async()=>{
+ for(const path of ['/demo','/pilot-kit.md'])assert.equal((await fetch(base+path)).status,200);
+ const sheet=await(await fetch(base+'/pilot-kit.md')).text();
+ assert.match(sheet,/blank template/);
+ assert.match(sheet,/الموافقة/);
+ assert.equal((await fetch(base+'/docs/submission/SUBMISSION.md')).status,404);
+});

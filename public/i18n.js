@@ -594,6 +594,84 @@ Handover code expired or locked; issue a replacement.|انتهى الرمز أو
 Only organization owners may authorize partner transfers.|مالكو المؤسسات فقط يمكنهم اعتماد التحويلات.
 Offer not available.|العرض غير متاح.
 Invalid partner code.|رمز الشريك غير صالح.
+
+See the example|شاهد المثال
+Try the delivery scenario|جرّب سيناريو التوزيع
+Shared|نشاركها
+before iftar.|قبل الإفطار.
+One kitchen has surplus. A nearby mosque needs meals. Help a coordinator build a feasible delivery plan, adapt when a volunteer cancels and record what was handed over before Maghrib.|لدى مطبخ فائض ويحتاج مسجد قريب إلى وجبات. ساعد المنسق على بناء خطة توزيع قابلة للتنفيذ، وتعديلها عند انسحاب متطوع، وتسجيل ما تم تسليمه قبل المغرب.
+No email or password. Fictional sample data. You review every operational decision.|دون بريد أو كلمة مرور. بيانات افتراضية. تراجع كل قرار تشغيلي بنفسك.
+Download pilot worksheet|تنزيل نموذج التجربة الميدانية
+Operations map|خريطة العمليات
+Shortage signals|مؤشرات العجز
+Coverage by zone|التغطية حسب المنطقة
+Check coverage gaps|فحص فجوات التغطية
+Test changes to demand, supply, volunteers and travel time without changing operational records.|اختبر تغير الطلب والإمدادات والمتطوعين وزمن التنقل دون تعديل السجلات التشغيلية.
+Start fresh sample|بدء سيناريو جديد
+This opens a new isolated fictional workspace. Your current sample remains separate; no organization records are changed.|يفتح هذا مساحة افتراضية جديدة ومعزولة. تبقى تجربتك السابقة منفصلة ولا تتغير سجلات أي مؤسسة.
+I want to start a fresh fictional scenario.|أرغب في بدء سيناريو افتراضي جديد.
+Confirm the fresh sample.|أكّد بدء السيناريو الجديد.
+Only a fictional sample can be restarted.|يمكن إعادة بدء المساحات الافتراضية فقط.
+Built for the coordinator|مصممة للمنسق
+Plan. Adapt. Confirm.|خطّط. تكيّف. وثّق.
+Three decisions that turn available food into accountable deliveries.|ثلاث قرارات تحوّل الغذاء المتاح إلى عمليات تسليم موثقة.
+Plan within real constraints|خطّط ضمن القيود الفعلية
+Compare allocations using quantities, handling windows, estimated travel, volunteer capacity and request priority.|قارن خطط التوزيع وفق الكميات وفترات تداول الغذاء والتنقل التقديري وسعة المتطوعين وأولوية الطلبات.
+Recover from a cancellation|تدارك انسحاب متطوع
+Report a disruption, review the released reservations and approve a revised plan. In-transit meals stay in custody.|أبلغ عن التعطل وراجع الحجوزات المحررة واعتمد خطة معدلة. تبقى الوجبات أثناء النقل في عهدة ناقلها.
+Record the handover|وثّق التسليم
+Keep planned, in-transit and recorded meals separate. Optional one-time codes add code-assisted evidence.|ميّز بين الوجبات المخططة وأثناء النقل والمسجلة كتسليم. تضيف الرموز الاختيارية أحادية الاستخدام توثيقًا مدعومًا برمز.
+More tools and current limits|أدوات إضافية وحدود النسخة
+Support for local teams|دعم الفرق المحلية
+Zone coverage and an equity planning option.|تغطية المناطق وخيار التخطيط الذي يراعي العدالة.
+Historical medians after three archived operating windows.|وسيط إحصائي للسجلات بعد أرشفة ثلاث فترات تشغيل.
+Private partner transfers and optional offline dispatch drafts.|تحويلات خاصة بين الشركاء ومسودات إرسال اختيارية دون اتصال.
+Arabic and English with a mobile layout.|العربية والإنجليزية مع واجهة للجوال.
+Check before you operate|تحقق قبل التشغيل
+Three service zones; up to 30 records per category.|ثلاث مناطق خدمة وبحد أقصى 30 سجلًا لكل فئة.
+One trip per volunteer in each plan; no multi-stop routing.|رحلة واحدة لكل متطوع في الخطة دون مسارات متعددة المحطات.
+Travel and cutoff times are entered by a coordinator. No live GPS or prayer-time feed.|يدخل المنسق أوقات التنقل والإغلاق؛ لا يوجد تتبع مباشر أو جلب تلقائي لمواقيت الصلاة.
+Historical summaries and scenario tests are not trained predictions or field impact.|الملخصات التاريخية واختبارات السيناريوهات ليست تنبؤات بنموذج مدرب أو أثرًا ميدانيًا.
+Same inputs. Same constraints.|المدخلات نفسها. القيود نفسها.
+Compare feasible allocations|قارن خطط التوزيع الممكنة
+Current unreserved demand|الطلب الحالي غير المحجوز
+First-feasible reference|مرجع أول توزيع ممكن
+Current recommendation|التوصية الحالية
+additional meals planned|وجبة إضافية مخطط لها
+fewer meals planned for zone equity|وجبة أقل في الخطة مقابل تحسين عدالة المناطق
+Current planning comparison|مقارنة التخطيط الحالية
+The reference takes the first feasible match in record order. It is an illustrative comparator, not measured manual performance or a global optimum. Plans are not deliveries.|يأخذ المرجع أول مطابقة ممكنة حسب ترتيب السجلات. هو مقارنة توضيحية وليس قياسًا للعمل اليدوي أو ضمانًا للحل الأمثل. الخطط ليست عمليات تسليم.
+Try the coordination workflow|جرّب مسار التنسيق
+Fictional scenario|سيناريو افتراضي
+Compare a plan|قارن الخطة
+Recover from disruption|تدارك التعطل
+Record a handover|سجّل التسليم
+Review the evidence|راجع الدليل
+Generate a volume plan, compare the first-feasible reference, then review and approve. No meals count as delivered yet.|احسب خطة الكمية وقارنها بمرجع أول توزيع ممكن ثم راجعها واعتمدها. لا تُحتسب أي وجبة مسلّمة بعد.
+Report one unavailable volunteer. Review the revised allocations and approve again before dispatch.|أبلغ عن متطوع غير متاح وراجع الخطة المعدلة ثم اعتمدها مجددًا قبل الإرسال.
+Approve a revised plan if needed. Dispatch one assignment, then record its sample handover. You can issue an optional one-time code.|اعتمد خطة معدلة عند الحاجة ثم أرسل مهمة وسجّل تسليمها الافتراضي. يمكنك إصدار رمز اختياري أحادي الاستخدام.
+Open deliveries|فتح عمليات التسليم
+Review recorded quantities and export the aggregate evidence. These fictional handovers demonstrate the workflow, not real-world impact.|راجع الكميات المسجلة وصدّر ملخص الدليل. تشرح عمليات التسليم الافتراضية سير العمل ولا تثبت أثرًا ميدانيًا.
+Review impact report|مراجعة تقرير الأثر
+Progress follows this operating window. Each step is optional; explore any page. Start a fresh sample to repeat.|يتبع التقدم سجلات فترة التشغيل الحالية. الخطوات اختيارية ويمكن استكشاف أي صفحة. ابدأ سيناريو جديدًا لإعادة التجربة.
+A reproducible example|مثال قابل لإعادة التجربة
+See the difference a plan can make.|شاهد ما قد تغيّره خطة التوزيع.
+One fictional network: 140 available meals, 125 requested meals and four volunteers.|شبكة افتراضية: 140 وجبة متاحة و125 وجبة مطلوبة وأربعة متطوعين.
+Illustrative planning comparison|مقارنة تخطيط توضيحية
+Approach|الطريقة
+Request coverage|تغطية الطلب
+IftarBalance volume plan|خطة الكمية في IftarBalance
+Fictional sample, not meals delivered or people served. The sequential reference is order-dependent; the same gains are not guaranteed elsewhere.|مثال افتراضي لا يمثل وجبات مسلّمة أو أشخاصًا مستفيدين. يتأثر المرجع التسلسلي بترتيب السجلات ولا يضمن التحسن نفسه في حالات أخرى.
+40 more meals planned|40 وجبة إضافية في الخطة
+Then a volunteer cancels.|ثم ينسحب متطوع.
+Try the scenario, change one constraint and review what can still reach the receiving organizations before the cutoff.|جرّب السيناريو وغيّر قيدًا واحدًا وراجع ما يمكن إيصاله للمؤسسات المستلمة قبل موعد الإغلاق.
+No automatic dispatch. No operational data required.|دون إرسال تلقائي أو حاجة إلى بيانات تشغيلية.
+Evidence and next steps|الدليل والخطوات التالية
+Fictional workflow evidence only.|دليل على سير عمل افتراضي فقط.
+Organization-recorded quantities, not independently audited.|كميات سجلتها المؤسسة ولم تُدقّق مستقلًا.
+Export an aggregate snapshot without names, coordinates or handover codes. Meals are not unique people, and recorded deliveries alone do not prove avoided waste.|صدّر ملخصًا بلا أسماء أو إحداثيات أو رموز تسليم. الوجبات لا تساوي عدد الأشخاص، والتسليم المسجل وحده لا يثبت تجنب الهدر.
+Export aggregate evidence|تصدير ملخص الدليل
+A real partner pilot still needs consent, observed tasks and comparable operating windows. The worksheet is blank until a real participant tests the workflow.|تحتاج التجربة الفعلية إلى موافقة ومهام ملحوظة وفترات تشغيل قابلة للمقارنة. يبقى النموذج فارغًا حتى يجرب مشارك حقيقي سير العمل.
 `;const dict=new Map(pairs.trim().split('\n').map(x=>x.split('|')));
 const lang=()=>{try{return localStorage.getItem('iftar-language')==='ar'?'ar':'en'}catch{return'en'}};let current=lang();
 const substitutions=[[/^(\d+) active records · capacity: 30 records per category$/,'$1 سجل نشط · السعة: 30 لكل فئة'],[/^(\d+) meals planned$/,'$1 وجبة مخطط لها'],[/^(\d+) meals$/,'$1 وجبة'],[/^(\d+) active deliveries$/,'$1 تسليم نشط'],[/^(\d+) available volunteers$/,'$1 متطوع متاح'],[/^(\d+) new assignments · estimated routes$/,'$1 مهمة جديدة · مسارات تقديرية'],[/^(\d+) pending or in transit$/,'$1 قيد الانتظار أو النقل'],[/^(\d+) handovers$/,'$1 عملية تسليم'],[/^(\d+) assignments$/,'$1 مهمة'],[/^(\d+) total records$/,'$1 إجمالي السجلات'],[/^(\d+) min estimated$/,'$1 دقيقة تقديرية'],[/^(\d+) verified, unreserved$/,'$1 متحقق منها وغير محجوزة'],[/^(\d+) not yet assigned$/,'$1 غير مخصصة بعد'],[/^Last synchronized: (.*)$/,'آخر مزامنة: $1'],[/^STEP (\d+)$/,'خطوة $1'],[/^No meal supply$/,'لا يوجد فائض وجبات'],[/^No meal requests$/,'لا توجد طلبات وجبات'],[/^No volunteers$/,'لا يوجد متطوعون'],[/^No activity$/,'لا يوجد نشاط'],[/^Delivered meals as a share of delivered plus remaining recorded demand: (\d+)%$/,'الوجبات المسلّمة من مجموع المسلّم والطلب المتبقي المسجل: $1%'],[/^IftarBalance — (.*)$/,(m,x)=>'IftarBalance — '+(dict.get(x)||x)],[/\bPickup (\d\d:\d\d) · ETA (\d\d:\d\d)/,'استلام $1 · وصول متوقع $2'],[/\bRecorded (\d\d:\d\d)/,'مسجل $1'],[/\b(\d+) meals\b/,'$1 وجبة'],[/\bETA (\d\d:\d\d)/,'وصول متوقع $1'],[/\bplanning time · /,'وقت التخطيط · '],[/ cutoff$/,' موعد الإغلاق'],[/\b(\d+)h (\d+)m\b/,'$1 س $2 د'],[/^owner access$/,'صلاحية المالك'],[/^coordinator access$/,'صلاحية المنسق'],[/^viewer access$/,'صلاحية المشاهد'],[/^Reason: /,'السبب: '],[/· archived$/,'· مؤرشف'],[/· active$/,'· نشط'],[/^\s*· (\d+) unmet after proposed allocation · first-feasible comparison: ([\d,]+) meals\. Review actual route conditions before approval\.$/,'· $1 وجبة غير مستوفاة بعد التخصيص المقترح · مقارنة بالتوزيع الأولي: $2 وجبة. راجع الطرق قبل الاعتماد.'],[/^(\d+) planned$/,'$1 مخطط لها'],[/^Edit /,'تعديل '],[/^Remove /,'إزالة ']];

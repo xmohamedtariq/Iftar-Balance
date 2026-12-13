@@ -1,184 +1,118 @@
 <div align="center">
   <img src="public/favicon.svg" alt="IftarBalance logo" width="84" />
   <h1>IftarBalance</h1>
-  <p><strong>Humanitarian Food Intelligence Platform</strong></p>
-  <p>Predict shortages. Prevent waste. Protect dignity.</p>
-  <p>
-    <img alt="Version 3.0" src="https://img.shields.io/badge/release-3.0-245c49?style=flat-square" />
-    <img alt="Node.js 22.13+" src="https://img.shields.io/badge/Node.js-22.13%2B-339933?style=flat-square" />
-    <img alt="SQLite" src="https://img.shields.io/badge/database-SQLite-003B57?style=flat-square" />
-    <img alt="Arabic and English" src="https://img.shields.io/badge/languages-EN%20%7C%20AR-c6a66a?style=flat-square" />
-  </p>
-  <p><a href="#quick-start">Quick start</a> · <a href="#operational-intelligence">Capabilities</a> · <a href="#reproducible-evaluation">Evaluation</a> · <a href="docs/DEPLOYMENT.md">Deployment</a></p>
+  <p><strong>Coordinate surplus iftar meals before Maghrib.</strong></p>
+  <p>Plan. Adapt. Confirm.</p>
+  <p>Release 3.2 · Arabic / English · Node.js · SQLite</p>
+  <p><a href="#try-it">Try it</a> · <a href="#a-reproducible-example">Example</a> · <a href="docs/DEMO.md">Walkthrough</a> · <a href="docs/PILOT-VALIDATION.md">Partner validation</a></p>
 </div>
 
----
+## The problem and the user
 
-## The challenge
+A community kitchen has surplus meals. A nearby mosque or shelter is short. A volunteer cancels minutes before the delivery cutoff. A coordinator needs to decide what can still be moved safely, with the available people, quantities and time.
 
-A kitchen may have meals left over while a nearby community center is running short. A volunteer may cancel minutes before a delivery cutoff. A conventional donation listing does not tell a coordinator which combination of available food, volunteers and delivery windows is feasible — or what to change when the situation deteriorates.
+**IftarBalance supports charity and mosque-network coordinators through one operational flow:** build a feasible plan, review changes when something goes wrong, and record the actual handover. Its purpose is timely redistribution with accountable human decisions.
 
-**IftarBalance is a decision-support and coordination platform for time-sensitive food redistribution.** It connects community kitchens, charities, mosques, food providers and volunteer networks, transforming their operational records into reviewable allocation plans, risk signals and accountable handovers. Originally focused on the urgency of iftar, its workflow is applicable to other community meal programs.
+## Three core outcomes
 
-It is not a donation marketplace or a replacement for human judgment. The objective is to move from reactive coordination toward anticipatory, equitable and traceable operations.
-
-## Operational intelligence
-
-| Capability | What it does |
+| Outcome | Working behavior |
 | --- | --- |
-| **Predictive Hunger Prevention** | Identifies uncovered demand and transport constraints; summarizes observed historical supply and demand after three newly archived operating windows. |
-| **Self-Healing Distribution Network** | Recommends revised allocations after volunteer loss, supply changes, demand surges and closed or reopened zone corridors. Preserves in-transit custody for reconciliation. |
-| **Compassion Intelligence** | Compares zone-level coverage using an equity-aware bounded search, with an explicit volume tradeoff limit relative to the bounded volume reference. |
-| **Community Food Grid** | Supports consent-based, code-mediated surplus transfers between organizations, with reserved inventory and transactional accounting. |
-| **Proof of Impact** | Distinguishes planned meals, coordinator-recorded handovers and code-confirmed handovers; prevents code reuse and double counting. |
-| **Humanitarian Digital Twin** | Simulates combined demand, supply, volunteer and travel disruptions without modifying live operational records. |
-| **Zero-Barrier Access** | Offers a lightweight English/Arabic interface, RTL layout, opt-in offline field references and reviewable dispatch drafts. |
+| **Plan within constraints** | Compare allocations using quantities, verified handling windows, deadlines, priority, estimated travel and volunteer capacity. An optional equity policy considers zone coverage. Approval reserves resources transactionally. |
+| **Recover from disruption** | Report volunteer loss, reduced supply, increased demand or a closed zone corridor. Scheduled reservations are released for review, and a revised recommendation is calculated. In-transit food remains in custody for reconciliation. |
+| **Record the handover** | Dispatch an approved assignment and record the actual delivered quantity. Optional one-time codes add code-assisted evidence. Reports distinguish scheduled, in-transit, code-confirmed and coordinator-recorded quantities. |
 
-The platform also provides an organization workspace, role-based access, donor and request management, assignment tracking, optional geographic visualization, historical impact reports, CSV export and an audit trail.
+The same workspace also provides private partner stock transfers, historical operating-window summaries, hypothetical stress tests, an optional geographic view, role-based team access and opt-in offline dispatch drafts. These support the core workflow; they are not evidence of a field deployment.
 
-## How it works
+## Try it
 
-```mermaid
-flowchart LR
-    A[Meal providers] --> D[Operating window]
-    B[Community requests] --> D
-    C[Available volunteers] --> D
-    D --> E[Feasible allocation search]
-    E --> F[Coordinator review and approval]
-    F --> G[Reserved assignments]
-    G --> H[Dispatch and handover]
-    H --> I[Impact and audit records]
-    J[Disruption or shortage] --> K[Risk and rescue analysis]
-    K --> E
-    I --> L[Historical operating summaries]
-    L --> K
-```
-
-1. Define the operating date, clock, cutoff and zone travel estimates.
-2. Register available food, receiving organizations, time windows and volunteer capacity.
-3. Generate a volume-oriented or equity-oriented plan; compare coverage and remaining demand.
-4. Confirm real-world handling and transport conditions, then approve the plan. The server rechecks the revision and reserves resources transactionally.
-5. Coordinate dispatch and record actual handover quantities; use optional one-time handover codes.
-6. If disruption occurs, reconcile active trips, review revised recommendations and authorize the next plan.
-7. Archive resolved operating windows and review impact and historical summaries.
-
-## Reproducible evaluation
-
-The included fictional sample scenario illustrates the difference between a sequential reference allocation and the constrained allocation engine. It is **not a field deployment or evidence of meals actually delivered**.
-
-| Scenario | Planned meals | Demand | Coverage |
-| --- | ---: | ---: | ---: |
-| Sequential reference | 85 | 125 | 68% |
-| IftarBalance volume plan | 125 | 125 | 100% |
-| Combined disruption scenario | 90 | 150 | 60% |
-
-The sample volume plan covers 40 more meals than its reference: a 32 percentage-point coverage improvement and a 47.1% relative increase in planned meals. The combined-disruption scenario applies a 20% demand increase, loss of one volunteer, a 10% supply reduction and a five-minute travel delay per zone leg. Results depend on the sample assumptions; the engine does not guarantee global optimality or the same gains in other networks.
-
-Try the sample workspace, select **Distribution planning**, compare plans, and open **Scenario lab** to vary the disruption parameters. See the [walkthrough](docs/DEMO.md) and [release acceptance guide](docs/RELEASE-3.md).
-
-### Engineering verification
-
-This publication bundle passed **54 of 54 automated tests** on Node.js 22.16.0. The suite covers allocation feasibility, revision conflicts, authorization and tenant isolation, persistence, partner inventory transfers, evidence codes, scenario isolation, offline draft logic, rendered view templates and public-preview isolation. See the [test output](docs/verification/publication-tests.txt). A GitHub Actions workflow is provided for Node 22 and 24; remote CI status must be checked after pushing.
-
-Browser/device acceptance, independent security assessment and real partner validation remain launch gates.
-
-## Architecture
-
-```mermaid
-flowchart TB
-    U[Public site and EN/AR workspace] --> A[Node.js HTTP API]
-    F[Offline field draft shell] --> U
-    A --> S[Sessions and authorization]
-    S --> O[Operational workflow]
-    O --> E[Allocation and equity engines]
-    O --> R[Resilience, forecasts and simulation]
-    O --> P[Partner escrow and handover evidence]
-    O --> D[(SQLite)]
-    R --> D
-    P --> D
-```
-
-| Layer | Implementation |
-| --- | --- |
-| Interface | Semantic HTML, CSS, native JavaScript, SVG, Arabic/English localization |
-| Service | Node.js native HTTP, JSON endpoints, explicit authorization |
-| Data | `node:sqlite`, foreign keys, WAL for file-backed databases, transactions and additive migrations |
-| Decision support | Bounded constraint search, zone coverage analysis, median-based historical summaries, deterministic simulation |
-| Deployment | Native Node runtime, Dockerfile, Render public-preview Blueprint, GitHub Actions |
-
-No paid AI service, external npm dependency or API key is required for the core functionality. Optional external map tiles and directions are subject to network availability and provider terms.
-
-## Quick start
-
-Requirements: Node.js **22.13+** (24 LTS recommended), npm and a browser.
+Requirements: Node.js **22.13+**; Node 24 recommended. No external npm dependency, paid AI API or API key is required.
 
 ```bash
 npm ci
 npm test
-npm start
+DEMO_ONLY=1 npm start
 ```
 
-Open **http://127.0.0.1:8000**. On Windows, use `npm.cmd` if the PowerShell execution policy blocks `npm.ps1`.
+On Windows PowerShell:
 
-Choose **Explore the platform** to open a private fictional sample workspace. Local institutional workspaces can be created separately for testing. Do not use Python's static HTTP server: the application requires its Node API.
-
-### Public preview mode
-
-The deployment Blueprint uses `DEMO_ONLY=1`, which forces an in-memory database, disables account registration, login and invitation acceptance, and provides isolated fictional sample workspaces. It displays an explicit warning not to enter personal or real operational information. Data is reset on restart. This mode is designed for public evaluation, not for institutional records.
-
-The production-style configuration uses a separate persistent database, HTTPS and controlled access. See [deployment](docs/DEPLOYMENT.md) and [operations](docs/OPERATIONS.md) before handling real records.
-
-## Repository structure
-
-```text
-IftarBalance/
-├── public/                  # Public site, workspace, i18n and offline shell
-├── src/
-│   ├── server.mjs           # HTTP service, sessions and operational API
-│   ├── database.mjs         # Schema, transactions and migrations
-│   ├── engine.mjs           # Feasible meal allocations
-│   ├── intelligence.mjs     # Equity, historical analysis and scenario simulation
-│   └── resilience.mjs       # Incidents, partner inventory and handover evidence
-├── tests/                   # Automated verification
-├── scripts/                 # Database backup
-├── docs/                    # Operations, evaluation and technical reference
-├── .github/workflows/ci.yml  # Automated CI configuration
-├── Dockerfile
-├── render.yaml              # Free public preview configuration
-└── package.json
+```powershell
+npm.cmd ci
+npm.cmd test
+$env:DEMO_ONLY = '1'
+npm.cmd start
 ```
 
-## Trust, dignity and safety
+Open **http://127.0.0.1:8000/demo**. The primary website button opens the same isolated fictional sample without an email or password. The guided panel follows actual records in the current operating window. It does not auto-approve, auto-dispatch or invent delivery events. Start fresh sample opens another isolated sample only after explicit confirmation.
 
-- Separate organization workspaces and owner/coordinator/viewer roles; session tokens are hashed, passwords use Scrypt, and state changes enforce authorization and revision checks.
-- No automatic dispatch. Coordinators remain responsible for physical operations, recipient readiness, safe handling and route verification.
-- Report actual handover quantities separately from planned allocations; distinguish code-confirmed from manually recorded evidence.
-- Use facility-level records and avoid collecting names or home locations of food recipients. Do not enter personal or operational information in the public preview.
-- Optional maps are not GPS tracking or a live traffic/routing service. Time and zone estimates require coordinator verification.
-- Forecasts are statistical summaries, not a calibrated ML model; their historical component requires recorded windows. Offline access is partial, and Arabic localization has remaining dynamic-message gaps.
-- The platform has not yet undergone independent security, accessibility, food-safety or compliance certification. It is not a complete charity ERP or a sole control for emergency logistics.
+In public-preview mode, registration/login are disabled, the database is in memory, and records reset on server restart. Enter fictional information only. In non-preview local testing, `npm start` uses a persistent database and permits organization accounts; real pilots require the separate deployment controls in [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Social impact measurement
+For an existing installation, read [START-HERE-AR.md](START-HERE-AR.md). The Windows update helper creates a sibling source backup, backs up an existing database, copies only release files and runs verification. It does not delete data, push Git commits or deploy. Stop the old server and review changes first.
 
-For a consenting partner pilot, measure planning time, feasible coverage, underserved-zone coverage, recovery after disruptions, completed handovers, rejected or reconciled deliveries and usable food redistributed. Compare equivalent operating windows and document assumptions. Publish aggregate, privacy-preserving evidence only; do not equate meals with unique people served or claim avoided waste without a verified counterfactual.
+## A reproducible example
 
-## Documentation
+The built-in fictional scenario contains 140 available meals, demand for 125 meals and four volunteers.
 
-- [Deployment guide](docs/DEPLOYMENT.md) — public preview and durable pilot configuration
-- [Operations and release gates](docs/OPERATIONS.md) — backups, safety, security and acceptance
-- [Technical reference](docs/TECHNICAL-REFERENCE.md) — feature boundaries, schema and implementation details
-- [Release 3.0 acceptance guide](docs/RELEASE-3.md) — scenario, grid, handover and offline tests
-- [Demo walkthrough](docs/DEMO.md) — reproducible end-to-end presentation
-- [Security reporting](SECURITY.md) — responsible disclosure
+| Approach | Planned meals | Demand | Request coverage |
+| --- | ---: | ---: | ---: |
+| Sequential first-feasible reference | 85 | 125 | 68% |
+| IftarBalance volume plan | 125 | 125 | 100% |
+| Combined hypothetical disruption | 90 | 150 | 60% |
 
-## Maintainer
+The volume plan covers **40 more planned meals**, or **32 percentage points** of request coverage, than this reference under the same initial inputs. The reference chooses the first feasible match in record order. It is intentionally simple and order-dependent, not measured manual performance or a benchmark against existing services. The bounded search does not guarantee a global optimum or equivalent gains in other networks.
 
-**Mohammed Tariq** — AI Solutions Developer & Data Analytics.
+The stress case combines +20% demand, loss of one highest-capacity volunteer, -10% supply and five additional travel minutes per zone leg. It does not mutate operating records.
 
-IftarBalance is designed for collaboration with humanitarian organizations, community kitchens, mosques, food providers and volunteer coordinators interested in testing more resilient food redistribution. Field validation and partner feedback are welcome.
+**None of these numbers represent real meals delivered, food waste avoided or unique people served.** Live planning comparisons always use the current unreserved records, so they change after edits, reservations and handovers.
 
-Source code is available for review. No open-source license has been selected for this publication bundle; reuse and redistribution rights are not granted by public repository visibility alone.
+## Evidence and field validation
 
----
+The impact report exports aggregate JSON through the authenticated `/api/evidence.json` endpoint. It contains no names, coordinates or handover codes. It separates actual recorded handovers from scheduled and in-transit meals, labels sample exports `fictional_sample`, and never claims independent verification. CSV operational reports remain available separately.
 
-<div align="center"><strong>Every meal matters. Every minute counts.</strong></div>
+Code confirmation supports accountability; it does not independently prove recipient identity, food safety or impact. Meals do not equal unique beneficiaries. Avoided waste needs a verified counterfactual.
+
+**No real partner validation or field deployment is established by this bundle.** A bilingual consent and task-observation worksheet is available in the application and [docs/PILOT-VALIDATION.md](docs/PILOT-VALIDATION.md). The [observation CSV](docs/pilot-observations.csv) is deliberately blank. Record only what an actual consenting participant does. A usability session with fictional data must be reported separately from real food redistribution.
+
+For a controlled partner pilot, compare similar operating windows and measure planning time, feasible coverage, zone coverage, recovery after disruptions and completed handovers. Document assumptions, assistance and sample size.
+
+## Verification
+
+The release passes **62 automated tests** on Node.js 24.24.0. They cover allocation constraints, authorization and tenant isolation, revision conflicts, partial handovers, persistence, code replay protection, partner inventory conservation, offline draft scoping, aggregate evidence privacy, sample-only restart, localization and the guided action/view flow against a real HTTP server. See [release test output](docs/verification/release-3.2-tests.txt).
+
+The UI/action flow test uses a DOM stub; it is **not** a real browser/device test. A local browser binary was unavailable and its download was denied by the environment. Desktop/mobile visual acceptance and the complete public-host path remain required before submission. The PowerShell helper has been reviewed but could not be executed on this Linux host. CI is configured for Node 22 and 24; check remote results after pushing.
+
+## Scope and current limits
+
+- Three service zones and at most 30 records per category per operating window.
+- One provider, recipient and volunteer per trip; one trip per volunteer in each plan. No multi-stop route optimizer.
+- Coordinator-entered time and travel estimates, optional facility coordinates, and external directions for route checking. No live GPS, traffic feed or automatic prayer-time feed.
+- Historical medians and observed ranges after at least three archived recorded windows. No trained or calibrated forecasting model.
+- Offline support covers prepared references and reviewable dispatch drafts, not a full offline operating database or automatic background delivery writes.
+- Arabic/RTL core and release 3.2 copy are translated; some dynamic server errors, audit text, sample names and exports remain English.
+
+## Architecture and access
+
+Native JavaScript/HTML/CSS → same-origin Node HTTP API → explicit authorization and revision checks → SQLite / bounded constraint search.
+
+SQLite uses foreign keys, transactions, WAL for file-backed storage and additive migrations. Release 3.2 adds no database schema migration. Owners manage membership, coordinators operate the workflow and viewers have read-only access. Passwords use Scrypt; session tokens and private codes are hashed. State-changing requests enforce same-origin checks, a custom request header, input validation and rate limits.
+
+These are engineering foundations, not independent security or food-safety certification. Controlled pilots need HTTPS, durable storage, verified onboarding, backups, monitoring, retention policy, operator training and manual fallback. See [OPERATIONS.md](docs/OPERATIONS.md) and [SECURITY.md](SECURITY.md).
+
+## Delivery and documentation
+
+| File | Purpose |
+| --- | --- |
+| [START-HERE-AR.md](START-HERE-AR.md) | Arabic launch and update instructions |
+| [docs/DEMO.md](docs/DEMO.md) | 3:55 English/Arabic demo story |
+| [docs/submission/SUBMISSION.md](docs/submission/SUBMISSION.md) | Submission copy and unfilled live/video fields |
+| [docs/PILOT-VALIDATION.md](docs/PILOT-VALIDATION.md) | Consented partner usability/impact protocol |
+| [docs/RELEASE-3.2.md](docs/RELEASE-3.2.md) | Changes, verification and remaining gates |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Public preview and separate controlled pilot |
+| [docs/TECHNICAL-REFERENCE.md](docs/TECHNICAL-REFERENCE.md) | Detailed operational behavior and limits |
+
+The project needs its Node server; GitHub Pages or a static Python server alone cannot run the API. A public-preview Render Blueprint, Dockerfile and Replit configuration are included. This bundle does not publish a service or submit an entry automatically.
+
+## Maintainer and reuse
+
+**Mohammed Tariq — AI Solutions Developer & Data Analytics.**
+
+Source is available for review. No open-source license has been selected for this bundle; public repository visibility alone does not grant reuse and redistribution rights.

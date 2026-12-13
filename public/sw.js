@@ -1,4 +1,4 @@
-const CACHE='iftarbalance-static-v5';
+const CACHE='iftarbalance-static-v6';
 const STATIC=['/offline.html','/styles.css','/favicon.svg','/i18n.js','/field.js','/manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('iftarbalance-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

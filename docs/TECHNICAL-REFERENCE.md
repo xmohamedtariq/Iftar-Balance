@@ -1,4 +1,4 @@
-# IftarBalance 3.0
+# IftarBalance 3.2
 
 **Good food. Better together.**
 
@@ -10,13 +10,13 @@ Seven integrated capabilities extend the same persistent full-stack workspace:
 
 | Capability | Implementation | Boundary |
 |---|---|---|
-| Predictive hunger prevention | Constraint-derived gaps in remaining requests, supply and transport, with median historical demand/supply and observed ranges after at least three newly archived windows. | No fabricated history or trained predictive model. Historical summaries describe net recorded balances at close; edits and transfers affect them. No calibrated probability or push alert. |
-| Self-healing distribution | Report a lost volunteer, a batch reduction, demand surge, or closed/reopened zone corridor. The transaction releases scheduled reservations and calculates a new equity plan. | All scheduled trips are released for review; in-transit custody is preserved and explicitly requires reconciliation. No automatic dispatch. |
-| Compassion intelligence | Equity-aware bounded search compares sorted zone coverage, then feasible meal volume, priority and travel. It permits at most a 10% volume tradeoff versus the bounded volume reference. | A policy choice, not a guarantee of equity or global optimality. Zones are broad and fixed. |
+| Shortage signals | Constraint-derived gaps in remaining requests, supply and transport, with median historical demand/supply and observed ranges after at least three newly archived windows. | No fabricated history or trained predictive model. Historical summaries describe net recorded balances at close; edits and transfers affect them. No calibrated probability or push alert. |
+| Disruption recovery | Report a lost volunteer, a batch reduction, demand surge, or closed/reopened zone corridor. The transaction releases scheduled reservations and calculates a new equity plan. | All scheduled trips are released for review; in-transit custody is preserved and explicitly requires reconciliation. No automatic dispatch. |
+| Coverage by zone | Equity-aware bounded search compares sorted zone coverage, then feasible meal volume, priority and travel. It permits at most a 10% volume tradeoff versus the bounded volume reference. | A policy choice, not a guarantee of equity or global optimality. Zones are broad and fixed. |
 | Community food grid | Owners reserve unassigned stock, share a private random one-time code, and a consenting partner confirms physical receipt. Atomic inventory transfer and audit trail. | No public organization directory or automated pickup. Codes must be shared privately. Sample partners are isolated to the same sample account. Resolve open offers before archiving. |
 | Proof of impact | One-time random handover codes are hashed, expire after two hours, lock after eight failed attempts, and are consumed once upon confirmed delivery. Reports separate code-confirmed from coordinator-recorded meals. | Code-assisted evidence, not independent proof of recipient identity or food safety. A coordinator can issue a replacement; handover codes are optional for compatibility. |
-| Humanitarian digital twin | Scenario lab simulates a demand surge, loss of highest-capacity available volunteers, travel delays and supply reduction. Shows before/after coverage and unmet demand. | Deterministic, non-mutating, unreserved capacity only; delays capped at 120 minutes per zone leg. Not a measured real-world outcome. |
-| Zero-barrier access | PWA manifest, static-only service worker, opt-in offline field references, deduplicated dispatch drafts, explicit online review and WhatsApp public link sharing. | No offline delivery recording, background writes, private API caching, GPS or automatic messaging. Service worker requires HTTPS or localhost and one prior connected visit. |
+| Scenario simulation | Scenario lab simulates a demand surge, loss of highest-capacity available volunteers, travel delays and supply reduction. Shows before/after coverage and unmet demand. | Deterministic, non-mutating, unreserved capacity only; delays capped at 120 minutes per zone leg. Not a measured real-world outcome. |
+| Offline field drafts | PWA manifest, static-only service worker, opt-in offline field references, deduplicated dispatch drafts, explicit online review and WhatsApp public link sharing. | No offline delivery recording, background writes, private API caching, GPS or automatic messaging. Service worker requires HTTPS or localhost and one prior connected visit. |
 
 The public site describes these operational capabilities without competition branding. The **Rescue intelligence**, **Scenario lab**, **Community food grid**, and **Field access** pages are available inside the workspace. Choose **Equity plan** in Distribution planning; review the zone coverage and approve before dispatch. The existing volume plan remains available.
 
@@ -40,7 +40,7 @@ npm.cmd start
 
 Open http://localhost:8000. On macOS/Linux, use `npm test` and `npm start`. Use `Ctrl+C` to stop. The site needs its Node server; a static file server will not run the API.
 
-Choose **Explore the platform** for an isolated fictional sample workspace, or **Create a workspace** for an empty organization workspace. The sample is explicitly labelled and cannot be represented as actual impact. Sign out and sign back in to access organization records. Sample sessions are temporary and do not have passwords. The database persists independently of browser storage.
+Choose **Try the delivery scenario** for an isolated fictional sample workspace, or **Create a workspace** for an empty organization workspace. The sample is explicitly labelled and cannot be represented as actual impact. Sign out and sign back in to access organization records. Sample sessions are temporary and do not have passwords. The database persists independently of browser storage.
 
 ## Operating workflow
 
@@ -145,3 +145,8 @@ Handling verification and handover confirmation are entered by a human coordinat
 IftarBalance is a food redistribution operations platform, not a complete charity ERP. Financial accounting, payment processing, beneficiary case management, donor finance/CRM, payroll, automatic push notifications, and compliance certification are outside this release. Do not use it as the sole operational control for food safety or emergency logistics.
 
 See `docs/OPERATIONS.md` for deployment checks and `docs/DEMO.md` for a reproducible showcase walkthrough.
+
+
+## Release 3.2 evaluation flow and aggregate export
+
+See [RELEASE-3.2.md](RELEASE-3.2.md). `/demo` opens the sample; preview mode hides institutional registration. The guide follows actual assignments and operation-scoped incidents; its controls never bypass operational confirmations. `POST /api/sample/restart` requires an authenticated sample session and `{confirmed:true}`, creates a new isolated fictional workspace and leaves previous records intact. `GET /api/evidence.json?id=...` scopes the requested operating window to the current workspace, returns only aggregate counts and labels sample evidence fictional. Names, facility coordinates, recipient identifiers and private codes are omitted. No schema migration is added.

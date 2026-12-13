@@ -11,7 +11,7 @@ Alternatively create a free Web Service manually with the same build/start comma
 ## 2. Verify the published URL
 
 - `GET /api/health` returns `{ "ok": true, "service": "IftarBalance" }`.
-- Open the site in a private browser tab; confirm HTTPS and the preview notice. Select Explore the platform. The sample workspace should be created without an email or password.
+- Open the site in a private browser tab; confirm HTTPS and the preview notice. Select Try the delivery scenario (or open `/demo`). The sample workspace should be created without an email or password.
 - Verify planning, equity coverage, disruption simulation, incident review, handover, report and sample partner transfer. Switch language and check a mobile viewport.
 - Open another private browser session; verify its sample records are isolated.
 - Confirm the live URL and code URL in the README and GitHub About section. Do not publish a fictitious URL. Check the CI result and record the demo video only after validating the hosted application.
