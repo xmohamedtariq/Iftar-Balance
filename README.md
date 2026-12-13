@@ -55,7 +55,7 @@ In the Volunteer A run, choose **Approve and dispatch first trip**. The first 30
 
 [Open the sample workspace](https://iftar-balance.onrender.com/demo) to explore a separate set of fictional records. Coordinators review recommendations, approve assignments and confirm handovers.
 
-| English | العربية |
+| English | Arabic |
 | :---: | :---: |
 | [![Operations overview in English](docs/workspace-en.jpg)](docs/workspace-en.jpg) | [![نظرة عامة على العمليات باللغة العربية](docs/workspace-ar.jpg)](docs/workspace-ar.jpg) |
 
