@@ -56,3 +56,16 @@ html[dir=rtl]{font-family:Tahoma,"Segoe UI",Arial,sans-serif}html[dir=rtl] h1,ht
 @media(max-width:1000px){.journey-next{align-items:stretch;flex-direction:column;gap:12px}.journey-next .btn{align-self:flex-start}}
 @media(max-width:760px){.example-layout,.scope-grid,.comparison-panel{grid-template-columns:1fr;gap:22px}.journey{padding:15px}.journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-tag{margin-inline-start:5px}.example-table{padding:12px}.example-table th,.example-table td{padding:12px 6px}.example-table td{font-size:18px}.comparison-panel{padding:20px}.hero h1{font-size:clamp(43px,10vw,64px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Keep the language switch and the primary action reachable on narrow screens. */
+@media (max-width: 1080px) {
+  .site-nav .nav-links { display: none; }
+  .site-nav { height: auto; min-height: 72px; padding-block: 12px; gap: 12px; flex-wrap: wrap; }
+  .site-nav .nav-actions { flex-wrap: wrap; gap: 8px; }
+  .site-nav .nav-actions .language-toggle { display: inline-flex; }
+}
+@media (max-width: 540px) {
+  .site-nav .nav-actions > .btn:not(.language-toggle) { display: none; }
+  .site-nav .brand { font-size: 18px; }
+  .site-nav .nav-actions { margin-inline-start: auto; }
+}
