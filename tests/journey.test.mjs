@@ -16,6 +16,7 @@ test('preview entry has no unavailable auth actions; normal mode retains institu
  assert.doesNotMatch(preview.root.innerHTML,/data-action="(?:register|login|join)"/);
  const normal=ui(undefined,false);assert.match(normal.root.innerHTML,/data-action="register"/);
  assert.match(normal.root.innerHTML,/data-action="login"/);
+ assert.match(normal.root.innerHTML,/href="\/judge\/"/);
 });
 test('guided flow follows real plan, disruption and actual handover; export stays fictional',async()=>{
  const child=spawn(process.execPath,['src/server.mjs'],{env:{...process.env,DEMO_ONLY:'1',PORT:'0',HOST:'127.0.0.1',SECURE_COOKIES:'0',PUBLIC_ORIGIN:'',RENDER_EXTERNAL_URL:''},stdio:['ignore','pipe','pipe']});
