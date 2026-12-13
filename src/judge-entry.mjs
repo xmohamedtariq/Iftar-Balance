@@ -4,7 +4,7 @@ export function renderJudgeEntry(html, workspaceUrl) {
   if (!workspaceUrl) return html;
   if (!html.includes(marker)) throw new Error('The judge page is missing its workspace link.');
 
-  const href = workspaceUrl === '/demo' ? workspaceUrl : publicWorkspaceHref(workspaceUrl);
+  const href = ['/demo','/app'].includes(workspaceUrl) ? workspaceUrl : publicWorkspaceHref(workspaceUrl);
   return html.replace(marker, `href="${href.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"`);
 }
 

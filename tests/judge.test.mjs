@@ -45,6 +45,8 @@ test('judge controls distinguish dispatch from handover and switch language in p
   const click = id => elements.get(id).click();
   const scene = () => elements.get('scene').innerHTML;
   assert.match(scene(),/Meals are available/);
+  assert.equal(elements.get('language').textContent,'ARABIC');
+  assert.equal(elements.get('language').lang,'en');
   assert.equal(elements.get('workspace-link').textContent,'Explore full workspace');
   click('next');
   assert.match(scene(),/85/);
@@ -57,6 +59,8 @@ test('judge controls distinguish dispatch from handover and switch language in p
   assert.match(scene(),/Handed over<\/dt><dd>30/);
   click('language');
   assert.equal(document.documentElement.dir,'rtl');
+  assert.equal(elements.get('language').textContent,'ENGLISH');
+  assert.equal(elements.get('language').lang,'en');
   assert.equal(elements.get('workspace-link').textContent,'جرّب مساحة العمل الكاملة');
   assert.match(scene(),/تم تسجيل عملية تسليم واحدة/);
   click('next');
@@ -66,6 +70,10 @@ test('judge controls distinguish dispatch from handover and switch language in p
 test('workspace link appears only with a configured destination', async () => {
   const html = await readFile(new URL('../public/judge/index.html', import.meta.url), 'utf8');
   assert.equal(renderJudgeEntry(html, ''), html);
+  assert.match(renderJudgeEntry(html, '/app'), /id="workspace-link"[^>]+href="\/app"/);
+  assert.match(html,/id="language"[^>]+lang="en">ARABIC<\/button>/);
+  const app = await readFile(new URL('../public/app.js', import.meta.url),'utf8');
+  assert.match(app,/isArabic\(\)\?'ENGLISH':'ARABIC'/);
   assert.match(renderJudgeEntry(html, '/demo'), /id="workspace-link"[^>]+href="\/demo"/);
   assert.match(
     renderJudgeEntry(html, 'https://workspace.example.com/'),

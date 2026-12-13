@@ -4,7 +4,7 @@
   <p><strong>Coordinate surplus iftar meals before Maghrib.</strong></p>
   <p>Plan. Adapt. Confirm.</p>
   <p>Release 3.2 · Arabic / English · Node.js · SQLite</p>
-  <p><a href="#try-it">Try it</a> · <a href="#a-reproducible-example">Example</a> · <a href="docs/DEMO.md">Walkthrough</a> · <a href="docs/PILOT-VALIDATION.md">Partner validation</a></p>
+  <p><a href="https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/"><strong>Official website</strong></a> &middot; <a href="https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/app">Workspace</a> &middot; <a href="#try-it">Run locally</a> · <a href="#a-reproducible-example">Example</a> · <a href="docs/DEMO.md">Walkthrough</a> · <a href="docs/PILOT-VALIDATION.md">Partner validation</a></p>
 </div>
 
 ## The problem and the user
@@ -50,7 +50,7 @@ For an existing installation, read [START-HERE-AR.md](START-HERE-AR.md). The Win
 
 ### Interactive judging demo
 
-Try the [public judging walkthrough](https://iftarbalance-demo.llm4yemen-7999.chatgpt.site/) in Arabic or English. The same walkthrough runs locally at `http://127.0.0.1:8000/judge/`. Choose a volunteer to withdraw, review the remaining need by receiving site, and record the first simulated handover. The walkthrough runs in the browser on the same allocation engine as the operations workspace and uses fixed fictional inputs. The full sample workspace is available at `/demo`.
+Visit the [official IftarBalance website](https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/) and open its delivery scenario in Arabic or English. The [full workspace](https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/app) is available from the same service. Verify hosted access and persistence before using real operational data. The same walkthrough runs locally at `http://127.0.0.1:8000/judge/`. Choose a volunteer to withdraw, review the remaining need by receiving site, and record the first simulated handover. The walkthrough runs in the browser on the same allocation engine as the operations workspace and uses fixed fictional inputs. The full sample workspace is available at `/demo`.
 
 ## A reproducible example
 

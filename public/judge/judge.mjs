@@ -72,8 +72,8 @@ function view() {
   document.documentElement.lang = language;
   document.documentElement.dir = t('ltr','rtl');
   byId('workspace-link').textContent = t('Explore full workspace','جرّب مساحة العمل الكاملة');
-  byId('language').lang = t('ar','en');
-  byId('language').textContent = t('العربية','English');
+  byId('language').lang = 'en';
+  byId('language').textContent = t('ARABIC','ENGLISH');
   byId('intro').innerHTML = '<p class="eyebrow">'+t('Fictional scenario · No account needed','سيناريو افتراضي · بدون حساب')+'</p>'+
     '<h1>'+t('Get surplus iftar meals where they’re needed.','أوصل فائض وجبات الإفطار إلى من يحتاجها.')+'</h1>'+
     '<p class="lede">'+t('Plan deliveries, recover when a volunteer cancels, and record a handover before the cutoff.','خطّط للتوزيع، وعدّل الخطة عند انسحاب متطوع، وسجّل التسليم قبل الموعد النهائي.')+'</p>';

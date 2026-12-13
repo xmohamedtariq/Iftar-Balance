@@ -36,6 +36,7 @@ jobs:
       - run: npm test
 
   build-demo:
+    if: vars.PUBLISH_LEGACY_PAGES == 'true'
     needs: verify
     runs-on: ubuntu-latest
     steps:

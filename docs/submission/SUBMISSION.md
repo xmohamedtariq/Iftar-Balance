@@ -28,7 +28,9 @@ Next is observed usability testing with a real coordinator and a controlled part
 - Field validation: not yet established; replace only after an actual consented session with evidence.
 
 ## Submission fields to complete
-- Public HTTPS app URL: https://iftarbalance-demo.llm4yemen-7999.chatgpt.site/ (interactive fictional scenario using the application’s allocation engine).
+- Designated official HTTPS app URL: https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/ (verify public access and the delivery scenario before submission).
+- Full workspace URL: https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/app
+- The demo uses the same allocation engine with fictional inputs.
 - Source repository URL: https://github.com/xmohamedtariq/Iftar-Balance
 - Demo video URL, maximum four minutes: **required, not filled**.
 - Track: Social Good.
