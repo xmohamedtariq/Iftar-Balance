@@ -597,6 +597,8 @@ Invalid partner code.|رمز الشريك غير صالح.
 
 See the example|شاهد المثال
 Try the delivery scenario|جرّب سيناريو التوزيع
+Explore sample workspace|استكشف مساحة العمل التجريبية
+The sample workspace uses fictional data. You review every operational decision.|تستخدم مساحة العمل التجريبية بيانات افتراضية. تراجع أنت كل قرار تشغيلي.
 Shared|نشاركها
 before iftar.|قبل الإفطار.
 One kitchen has surplus. A nearby mosque needs meals. Help a coordinator build a feasible delivery plan, adapt when a volunteer cancels and record what was handed over before Maghrib.|لدى مطبخ فائض ويحتاج مسجد قريب إلى وجبات. ساعد المنسق على بناء خطة توزيع قابلة للتنفيذ، وتعديلها عند انسحاب متطوع، وتسجيل ما تم تسليمه قبل المغرب.
