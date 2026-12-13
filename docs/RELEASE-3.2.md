@@ -12,25 +12,26 @@
 - New static copy is translated into Arabic. Existing dynamic server/audit translation gaps remain disclosed.
 - No new npm dependency, schema migration, external API or secret is introduced.
 
-## Validation
+## Final verification
 
-Run `npm ci` and `npm test`. The committed release log contains 62/62 passing tests on Node 24.24.0. New checks cover aggregate privacy and partial quantities, export isolation, sample-only reset, direct entry assets, preview call-to-action availability, new translations and the real HTTP guided flow through plan → approve → incident → reapprove → dispatch → code-confirmed handover → export → fresh sample.
+The original release log records 62 tests. The current suite includes the delivery scenario and workspace-link tests. A clean local install on Node.js 24.24.0 passed **66 of 66**. Use `npm ci` and `npm test` to reproduce. The CI configuration also targets Node 22.
 
-The guided flow uses actual UI functions with a DOM stub plus a real Node HTTP server. It is not a browser interaction test. A local Chromium executable was absent and the official download returned HTTP 403, so no browser/device screenshots or visual acceptance are claimed. The PowerShell helper could not run on this Linux environment; review it and test locally before relying on it. Remote Node 22/24 CI is configured, not claimed to have passed.
+| Check | Scope | Result |
+| --- | --- | --- |
+| Header layout | English and Arabic at 16 widths from 320 to 1360 CSS pixels | No document-level horizontal overflow after the fix |
+| Short scenario | Local Chromium, 320, 360, 390, 768 and 1360 px | All four withdrawals, first dispatch, handover and Arabic replay passed |
+| Full sample workspace | Local Chromium at 360 and 1360 px | Plan, approval, disruption, new approval, dispatch, handover, aggregate JSON download and fresh sample passed |
+| Public preview before the layout patch | Render in fresh Chromium contexts at 390 and 1360 px | Short scenario, language switch and sample plan calculation passed |
+| Published film | [YouTube](https://youtu.be/Vj87RX0wTr4) | 3 minutes 30 seconds |
 
-## Before public submission
+The short scenario uses fixed inputs. The editable workspace allows different assignment choices. The aggregate download identified the records as fictional and the handover as coordinator-recorded.
 
-1. Deploy the actual Node app with the included public-preview settings and verify `/api/health`.
-2. Open `/demo` in a private browser and complete the full path without developer tools or a pre-existing session. Repeat at a mobile viewport and in Arabic. Verify no horizontal clipping, keyboard access, dialogs and actual download behavior.
-3. Test sample restart, another isolated session and a simulated cold start. Do not use real data in the preview.
-4. Record the under-four-minute video using `docs/DEMO.md` and fill in real app/video URLs in the submission form.
-5. Run an observed, consented coordinator session using the worksheet if feasible. Keep the result explicitly separate from field redistribution. Until it happens, state that validation is pending.
-6. Preserve the submitted build and follow organizer freeze rules.
+Browser viewport tests do not establish physical device or Safari compatibility. The earlier [acceptance record](verification/acceptance.txt) describes a different environment. Windows update automation, independent usability feedback, durable cloud accounts and field outcomes remain unverified.
+
+## Evaluation
+
+Use the [walkthrough](DEMO.md) and [submission summary](submission/SUBMISSION.md). Keep the submitted version unchanged through judging under the [event rules](https://build.launchgood.com/faq).
 
 ## Existing installations
 
 Back up before replacement. The update helper preserves `.git`, `.data`, environment files and unrelated files; it snapshots overwritten source and uses SQLite's backup API if an existing database is found. It does not remove old sample data, make Git changes or publish. Stop the old server before running. No earlier schema fields are removed.
-
-## Outstanding evidence
-
-The source changes address usability, clarity and measurable workflow evidence. They cannot establish a real partner, testimonial, delivered meal, live host, contest submission or winning probability. These remain separate actions and observations.

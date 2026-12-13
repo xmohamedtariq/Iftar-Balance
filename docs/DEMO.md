@@ -1,29 +1,22 @@
-# IftarBalance — four-minute demonstration / عرض أربع دقائق
+# IftarBalance | Product walkthrough
 
-Use a fresh fictional sample at `/demo`; no credentials. Record the submitted release. Never describe fictional quantities as real deliveries or people served. Keep private codes out of public recordings. Verify the public host in a private window before recording.
+[Watch the published film · 03:30](https://youtu.be/Vj87RX0wTr4) · [Interactive scenario](https://iftar-balance.onrender.com/judge/) · [Sample workspace](https://iftar-balance.onrender.com/demo)
 
-## Story / القصة
+Use fictional data only. The public preview requires no credentials. If the server is starting, watch the video while it loads.
 
-A kitchen has surplus, a nearby mosque needs meals and a volunteer cancels before Maghrib. IftarBalance helps a coordinator plan within constraints, review a revision and record accountable handovers.
-مطبخ لديه فائض، ومسجد قريب يحتاج وجبات، ومتطوع ينسحب قبل المغرب. تساعد IftarBalance المنسق على التخطيط ضمن القيود ومراجعة التعديل وتوثيق التسليم.
+| Video | Task | بالعربية |
+| --- | --- | --- |
+| [00:00](https://youtu.be/Vj87RX0wTr4?t=0) | Identify the three sites and the delivery deadline. | حدّد الجهات الثلاث وموعد التوصيل. |
+| [00:25](https://youtu.be/Vj87RX0wTr4?t=25) | Start with 140 meals, 125 requested and four volunteers. | ابدأ بـ140 وجبة متاحة و125 مطلوبة وأربعة متطوعين. |
+| [00:50](https://youtu.be/Vj87RX0wTr4?t=50) | Calculate the plan. Compare 85 and 125 planned meals. | قارن الخطتين قبل الإرسال. |
+| [01:15](https://youtu.be/Vj87RX0wTr4?t=75) | Withdraw A. Of 35 uncovered meals, 25 belong to the shelter. | اسحب المتطوع A وراجع عجز الملجأ. |
+| [01:50](https://youtu.be/Vj87RX0wTr4?t=110) | Dispatch, then record the handover. Confirm 30 handed over, 60 scheduled and 35 uncovered. | أرسل الرحلة ثم سجّل التسليم وراجع الكميات. |
+| [02:15](https://youtu.be/Vj87RX0wTr4?t=135) | Run again with D unavailable. The plan covers 110 meals, including the full shelter request. | كرّر التجربة بانسحاب D وقارن احتياج الملجأ. |
+| [02:40](https://youtu.be/Vj87RX0wTr4?t=160) | Open the sample workspace. | افتح مساحة العمل التجريبية. |
+| [02:50](https://youtu.be/Vj87RX0wTr4?t=170) | Run Scenario lab with demand up 20%, one absent volunteer, five minutes of delay per leg and supply down 10%. Coverage is 90 of 150. | شغّل اختبار الضغط دون تعديل السجلات. |
+| [03:10](https://youtu.be/Vj87RX0wTr4?t=190) | Explore the map and switch to Arabic. | استعرض الخريطة وبدّل اللغة. |
+| [03:18](https://youtu.be/Vj87RX0wTr4?t=198) | Review the proposed pilot. | راجع الخطوة الميدانية المقترحة. |
 
-| Time | Screen and action | English narration | التعليق العربي |
-| --- | --- | --- | --- |
-| 0:00–0:25 | Landing → Try the delivery scenario | Before iftar, available food and community need do not always meet. Our user is the coordinator of a local charity or mosque network. | قبل الإفطار قد يتوفر فائض في موقع وعجز في آخر. نخدم منسق الجمعية أو شبكة المساجد الذي يحتاج قرار توزيع قابلًا للتنفيذ. |
-| 0:25–1:15 | Calculate volume plan → compare 85 and 125 → review and approve with checks | In this fictional example, the first-feasible reference plans 85 meals; our bounded search plans 125 with the same inputs. It considers quantities, time windows and volunteer capacity. Approval reserves meals; it does not record delivery. | في هذا المثال الافتراضي يخصص المرجع الأولي 85 وجبة وتخصص خطتنا 125 بالمدخلات نفسها. تراعي الكميات والمواعيد وسعة المتطوعين. الاعتماد يحجز الوجبات ولا يسجل تسليمها. |
-| 1:15–2:10 | Report disruption → volunteer unavailable → select an assigned volunteer → confirm → review and approve revised plan | A volunteer cancels. Scheduled reservations are released for review and the system recalculates. The coordinator sees uncovered demand and approves the next plan. In-transit food remains in custody. | ينسحب متطوع؛ تُحرر الحجوزات المجدولة وتُحسب خطة جديدة. يرى المنسق الطلب غير المغطى ويعتمد التعديل. تبقى الوجبات أثناء النقل في عهدة ناقلها. |
-| 2:10–3:05 | Deliveries → earliest ETA assignment → mark dispatched and confirm → record sample handover at its prefilled ETA and confirm | Only a recorded handover changes delivered totals. Actual quantities are distinct from plans. An optional one-time code can support accountability. These sample events remain fictional. | لا تتغير أرقام التسليم إلا بعد تسجيله. تُفصل الكمية الفعلية عن المخطط ويمكن دعم السجل برمز اختياري أحادي الاستخدام. تبقى الأحداث افتراضية في التجربة. |
-| 3:05–3:40 | Impact reports → evidence split → export aggregate evidence | Reports distinguish scheduled, in-transit and recorded meals. The aggregate export excludes names, coordinates and codes. Meals do not equal unique people served. | تميز التقارير بين المجدول وأثناء النقل والمسجل كتسليم. يستبعد الملخص الأسماء والإحداثيات والرموز ولا تعني الوجبات عددًا فريدًا من المستفيدين. |
-| 3:40–3:55 | Pilot worksheet → close; optionally Arabic toggle | Next is an observed session with a real coordinator and a controlled partner pilot. The workflow works; real-world impact still needs measurement. | الخطوة التالية جلسة ملحوظة مع منسق فعلي ثم تجربة مضبوطة مع شريك. يعمل مسار التنسيق ويظل الأثر الواقعي بحاجة إلى قياس. |
+The short scenario selects the earliest planned trip. In the full workspace, the coordinator chooses an assignment, so the handover quantity can differ. The hosted public preview opens a sample directly. The recording also shows a workspace sign-in screen from the local account-enabled build.
 
-Finish below four minutes including intro/outro. Show the three core outcomes, not every menu item.
-
-## Rehearsal notes
-
-- Use `DEMO_ONLY=1` on the public evaluation host. `/demo` opens the sample.
-- To repeat, use Start fresh sample and confirm; never delete the database.
-- The starting fixture is 140 supplied / 125 requested / 4 volunteers. If inputs change, show current results.
-- The reference is deliberately simple and order-dependent, not a benchmark against professional tools or measured manual coordination.
-- Report cancellation before dispatch in the disruption segment to avoid requiring custody reconciliation in the short video.
-- After dispatch, actual handover time must respect the current planning clock. Choose earliest ETA first if demonstrating more than one delivery.
-- If a call fails, inspect current state and explain. Do not splice simulation into a claim of observed delivery.
+A plan is a recommendation. A recorded sample handover demonstrates software behavior. For a real pilot, use the [validation protocol](PILOT-VALIDATION.md).

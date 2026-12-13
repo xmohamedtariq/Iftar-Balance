@@ -1,12 +1,16 @@
 # Deploy IftarBalance
 
-## Publish from GitHub Actions
+## Public access
 
-### Optional legacy GitHub Pages demo
+- [Official website](https://iftar-balance.onrender.com/)
+- [Interactive delivery scenario](https://iftar-balance.onrender.com/judge/) with the same engine as the workspace
+- [Sample workspace](https://iftar-balance.onrender.com/demo) with temporary fictional records
+- [Service health](https://iftar-balance.onrender.com/api/health)
+- [Video walkthrough](https://youtu.be/Vj87RX0wTr4)
 
-The designated official website is https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/. The full workspace is https://iftarbalance-workspace.llm4yemen-7999.chatgpt.site/app. Verify access, the integrated demo and durable account storage before unpublishing the old site. Future Pages publishing is disabled unless the repository Actions variable `PUBLISH_LEGACY_PAGES` is explicitly set to `true`. CI tests still run. Unpublish an existing deployment in Settings > Pages only after validating the new host.
+### Optional static walkthrough
 
-In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Run **Publish IftarBalance** from the Actions tab on `main` for the first deployment. When legacy Pages publishing is enabled, later pushes that change the application or workflow trigger it automatically. The workflow verifies the Node project before uploading only the fictional browser walkthrough, its assets and the shared allocation modules. Use the URL reported by the `github-pages` deployment. Set the repository Actions variable `JUDGE_WORKSPACE_URL` to the verified HTTPS workspace URL and run **Publish IftarBalance** again to show the workspace link in the public demo.
+The public Node service can sleep between visits. The GitHub Pages build runs the short scenario in the browser without waiting for the Node service. Opening the full workspace still requires Render. Set the repository variable `JUDGE_WORKSPACE_URL` to `https://iftar-balance.onrender.com/demo`. To publish the static walkthrough, enable `PUBLISH_LEGACY_PAGES` with value `true`, select GitHub Actions as the Pages source and run **Publish IftarBalance** on main. Confirm the link on the deployed page after publishing. Keep the Render website as the canonical address.
 
 ### Full workspace with accounts
 
@@ -28,7 +32,7 @@ Alternatively create a free Web Service manually with the same build/start comma
 ## 2. Verify the published URL
 
 - `GET /api/health` returns `{ "ok": true, "service": "IftarBalance" }`.
-- Open the site in a private browser tab; confirm HTTPS and the preview notice. Select Try the delivery scenario (or open `/demo`). The sample workspace should be created without an email or password.
+- Open the site in a private browser tab; confirm HTTPS and the preview notice. Select Try the delivery scenario to open `/judge/`. Open `/demo` separately and check that the sample workspace loads without an email or password.
 - Verify planning, equity coverage, disruption simulation, incident review, handover, report and sample partner transfer. Switch language and check a mobile viewport.
 - Open another private browser session; verify its sample records are isolated.
 - Confirm the live URL and code URL in the README and GitHub About section. Do not publish a fictitious URL. Check the CI result and record the demo video only after validating the hosted application.
