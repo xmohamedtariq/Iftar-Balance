@@ -7,7 +7,7 @@
     <a href="https://iftar-balance.onrender.com/"><strong>Website</strong></a> &nbsp; · &nbsp;
     <a href="https://iftar-balance.onrender.com/judge/"><strong>Try the delivery scenario</strong></a> &nbsp; · &nbsp;
     <a href="https://iftar-balance.onrender.com/demo"><strong>Open sample workspace</strong></a> &nbsp; · &nbsp;
-    <a href="START-HERE-AR.md"><strong>دليل التشغيل بالعربية</strong></a>
+    <a href="START-HERE-AR.md"><strong>Setup Guide (Arabic)</strong></a>
   </p>
   <a href="https://youtu.be/Vj87RX0wTr4"><img src="https://i.ytimg.com/vi/Vj87RX0wTr4/maxresdefault.jpg" width="840" alt="One driver cancels. What now? Watch the IftarBalance product demo on YouTube."></a>
   <p><a href="https://youtu.be/Vj87RX0wTr4"><strong>Watch the product demo ↗</strong></a> &nbsp; 03:30 &nbsp; · &nbsp; Ramadan Global Buildathon 2026 &nbsp; / &nbsp; Social Good</p>
