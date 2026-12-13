@@ -1,5 +1,20 @@
 # Deploy IftarBalance
 
+## Publish from GitHub Actions
+
+### Public browser demo
+
+In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Run **Publish IftarBalance** from the Actions tab on `main` for the first deployment. Later pushes that change the application or workflow trigger it automatically. The workflow verifies the Node project before uploading only the fictional browser walkthrough, its assets and the shared allocation modules. Use the URL reported by the `github-pages` deployment.
+
+### Full workspace with accounts
+
+Create a separate Render Web Service linked to `main`. Apply the workspace settings in section 3, including a persistent disk and `DEMO_ONLY=0`. Set the service health check to `/api/health`. Select **Auto-Deploy → Off** so Actions controls deployment requests, then configure the repository under **Settings → Secrets and variables → Actions**.
+
+- Repository variable `RENDER_WORKSPACE_ENABLED` = `true`.
+- Repository secret `RENDER_WORKSPACE_DEPLOY_HOOK` = deploy hook from this Render service.
+
+Run **Publish IftarBalance** on `main`. The workflow requests the deploy after verification. Follow the deploy in Render and verify account creation, sign-in and data persistence on the service URL. Keep the deploy hook in the repository secret and exclude it from documentation and recordings.
+
 ## 1. Public evaluation (Render)
 
 Create a new empty GitHub repository. Push only the publication bundle's source, docs, tests and configuration. Never commit `.data`, backup files, `.env`, credentials, private records or real database files. The included `.gitignore` is a safeguard, not a substitute for inspecting staged files.
