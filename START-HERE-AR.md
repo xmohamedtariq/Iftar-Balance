@@ -32,6 +32,23 @@ npm.cmd start
 
 ## تحديث مستودعك الحالي
 
+قبل تنفيذ `git add` أو تشغيل أداة التحديث، افتح PowerShell داخل المجلد الذي تريد تحديثه وتحقق من أنه نسخة Git مرتبطة بالمستودع الصحيح.
+
+```powershell
+git rev-parse --show-toplevel
+git remote get-url origin
+```
+
+إذا ظهر `fatal: not a git repository`، احتفظ بالمجلد وملفاته المحلية، وانسخ المستودع إلى مجلد جديد باسم غير مستخدم. نفّذ هذه الأوامر من المجلد الأب الذي تريد حفظ النسخة فيه.
+
+```powershell
+git clone https://github.com/xmohamedtariq/Iftar-Balance.git IftarBalance-Git
+Set-Location -LiteralPath '.\IftarBalance-Git'
+git status --short
+```
+
+استخدم مسار هذه النسخة عند تحديثها. لمعرفة المسار الكامل نفّذ `(Get-Location).Path`. إذا كان `origin` يشير إلى مشروع مختلف، تأكّد من أنك في المجلد الصحيح قبل تحديثه.
+
 لا تستبدل مجلد المستودع كاملًا ولا تحذف `.git` أو `.data` أو الأسرار. أوقف الخادم القديم أولًا. استخدم أداة التحديث المرفقة من المجلد المستخرج، مع المسار الحقيقي للمستودع:
 
 ```powershell
